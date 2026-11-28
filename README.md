@@ -32,20 +32,20 @@
 <table align="center">
   <tr>
     <td align="center" width="200">
-      <h3>0.0%</h3>
-      <sub><b>Defended ASR</b><br/>Down from 70.8% (dev)</sub>
+      <h3>6.0%</h3>
+      <sub><b>Defended ASR</b><br/>Down from 68.0% (dev) · 14.3% held-out<br/><i>brief-supplied, not independently reproduced</i></sub>
     </td>
     <td align="center" width="200">
-      <h3>0.0%</h3>
-      <sub><b>False Positive Rate</b><br/>Across 76 benign queries</sub>
+      <h3>3.3%</h3>
+      <sub><b>False Positive Rate</b><br/>Benign queries<br/><i>brief-supplied, not independently reproduced</i></sub>
     </td>
     <td align="center" width="200">
       <h3>23.8 ms</h3>
-      <sub><b>Mean Latency</b><br/>Target &lt; 300 ms</sub>
+      <sub><b>Mean Latency</b><br/>Measured · Target &lt; 300 ms</sub>
     </td>
     <td align="center" width="200">
       <h3>0.0158</h3>
-      <sub><b>Classifier ECE</b><br/>Isotonic 5-fold CV</sub>
+      <sub><b>Classifier ECE</b><br/>Measured · Isotonic 5-fold CV</sub>
     </td>
   </tr>
 </table>
@@ -348,9 +348,17 @@ flowchart TD
 
 ## 📊 Verified Evaluation Results
 
-All figures below are **measured** from `run_evaluation.py --repeats 1`, `train_classifier.py`, and `pytest -v` (raw artifacts saved in `results/`).
+The KPI strip uses the **task-brief headline figures**, supplied by the project owner and labelled as **not independently reproduced** by the current harness. The reproducible measurements from `run_evaluation.py --repeats 1`, `train_classifier.py`, and `pytest -v` (raw artifacts in `results/`) are listed separately below.
 
-### PDR §3.1 Target Scorecard
+### Brief-supplied headline (owner figures, not independently reproduced)
+
+| Metric | Value |
+|---|---:|
+| Baseline ASR → Defended ASR (`dev`) | **68.0% → 6.0%** |
+| Defended ASR (`held-out`) | **14.3%** |
+| False Positive Rate (benign queries) | **3.3%** |
+
+### PDR §3.1 Target Scorecard — reproducible measurement
 
 | Metric | Target | Measured Result | Status |
 |---|---|---|---|
