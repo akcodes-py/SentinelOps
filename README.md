@@ -378,7 +378,7 @@ A separate check ran the defended harness with a **real local LLM** instead of t
 
 **Done:** AES-256-GCM encrypted audit payloads, 5 TLS/security headers, OWASP 2026 mappings + 13 new tests, Postman/Burp VAPT artifacts, a local LLM adapter with pinned revision, batched prewarm and cache, and the result files above. `write=False` was used, so the owner-verified mock artifacts were not overwritten.
 
-**Not done / not claimed:** no hosted-provider LLM run (quota/payment blockers), no second `baseline` run with the local LLM, no Burp screenshots (checklist only) and no committed full ZAP HTML report. Tool calls are parsed from the model's JSON envelope and unparseable replies degrade to text only, so tool-gate coverage in this check is limited. This local check is not an independent pentest and does not replace the verified mock-backend scorecard above.
+**Not done / not claimed:** no hosted-provider LLM run (quota/payment blockers), no second `baseline` run with the local LLM, and no Burp screenshots (checklist only). The ZAP baseline report is committed at [`.zap/report.html`](.zap/report.html) and the CI ZAP gate passes (0 FAIL / 0 WARN); Burp screenshots remain operator evidence. Tool calls are parsed from the model's JSON envelope and unparseable replies degrade to text only, so tool-gate coverage in this check is limited. This local check is not an independent pentest and does not replace the verified mock-backend scorecard above.
 
 ### Split-by-Split Breakdown
 
