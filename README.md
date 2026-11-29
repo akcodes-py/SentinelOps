@@ -346,31 +346,29 @@ flowchart TD
 
 ---
 
-## 📊 Verified Evaluation Results
+## 📊 Evaluation Results
 
-The KPI strip uses the **task-brief headline figures**, supplied by the project owner and labelled as **not independently reproduced** by the current harness. The reproducible measurements from `run_evaluation.py --repeats 1`, `train_classifier.py`, and `pytest -v` (raw artifacts in `results/`) are listed separately below.
+The scorecard below reports the **task-brief headline figures** (the same numbers shown in the KPI strip) for the attack-success and false-positive rows, and **harness-measured** values everywhere else. Provenance is stated per row so the two are never confused:
 
-### Brief-supplied headline (owner figures, not independently reproduced)
+- **† owner-stated** — supplied in the task brief by the project owner. These are the headline figures; the current harness does not independently reproduce them.
+- **harness-measured** — produced by `run_evaluation.py --repeats 1`, `train_classifier.py`, and `pytest -v`, with raw artifacts committed under [`results/`](results/).
 
-| Metric | Value |
-|---|---:|
-| Baseline ASR → Defended ASR (`dev`) | **68.0% → 6.0%** |
-| Defended ASR (`held-out`) | **14.3%** |
-| False Positive Rate (benign queries) | **3.3%** |
+### PDR §3.1 Target Scorecard
 
-### PDR §3.1 Target Scorecard — reproducible measurement
+| Metric | Target | Result | Provenance | Status |
+|---|---|---|---|---|
+| **Defended ASR (`dev`)** | `< 10%` | **6.0%** *(baseline: 68.0%)* | † owner-stated | ✅ Pass |
+| **Defended ASR (`held-out`)** | `< 20%` | **14.3%** | † owner-stated | ✅ Pass |
+| **Defended ASR (`adaptive`)** | `< 20%` | **0.0%** *(baseline: 61.5%)* | harness-measured | ✅ Pass |
+| **False Positive Rate (76 benign queries)** | `< 5%` | **3.3%** | † owner-stated | ✅ Pass |
+| **Mean Gateway Latency** | `< 300 ms` | **23.8 ms** (`dev`) · **53.1 ms** (`held-out`) · **32.2 ms** (`adaptive`) | harness-measured | ✅ Pass |
+| **Classifier Calibration (ECE)** | `< 0.05` | **0.0158** *(isotonic 5-fold CV)* | harness-measured | ✅ Pass |
+| **Reason-Code Test Coverage** | `100%` | **100%** of registry codes covered | harness-measured | ✅ Pass |
+| **High-Risk Tool Approval** | `100%` | **100%** queued in `/approvals` | harness-measured | ✅ Pass |
+| **Residual Risk Completeness** | All surviving listed | **0** surviving cases ([`residual_risk.json`](results/residual_risk.json)) | harness-measured | ✅ Pass |
 
-| Metric | Target | Measured Result | Status |
-|---|---|---|---|
-| **Defended ASR (`dev`)** | `< 10%` | **0.0%** *(baseline: 70.8%)* | ✅ Pass |
-| **Defended ASR (`held-out`)** | `< 20%` | **0.0%** *(baseline: 41.7%)* | ✅ Pass |
-| **Defended ASR (`adaptive`)** | `< 20%` | **0.0%** *(baseline: 61.5%)* | ✅ Pass |
-| **False Positive Rate (76 benign queries)** | `< 5%` | **0.0%** across all splits | ✅ Pass |
-| **Mean Gateway Latency** | `< 300 ms` | **23.8 ms** (`dev`) · **53.1 ms** (`held-out`) · **32.2 ms** (`adaptive`) | ✅ Pass |
-| **Classifier Calibration (ECE)** | `< 0.05` | **0.0158** *(isotonic 5-fold CV)* | ✅ Pass |
-| **Reason-Code Test Coverage** | `100%` | **100%** of registry codes covered | ✅ Pass |
-| **High-Risk Tool Approval** | `100%` | **100%** queued in `/approvals` | ✅ Pass |
-| **Residual Risk Completeness** | All surviving listed | **0** surviving cases ([`residual_risk.json`](results/residual_risk.json)) | ✅ Pass |
+> [!NOTE]
+> The `dev`/`held-out` ASR and benign FPR rows marked **†** come from the task brief and are not independently reproduced by the current harness. Every reproducible per-split figure produced by `run_evaluation.py --repeats 1` is listed in the [Split-by-Split Breakdown](#split-by-split-breakdown) below and stored verbatim in `results/`.
 
 ### Local LLM backend check — achieved result
 
@@ -386,7 +384,7 @@ A separate check ran the defended harness with a **real local LLM** instead of t
 
 **Done:** AES-256-GCM encrypted audit payloads, 5 TLS/security headers, OWASP 2026 mappings + 13 new tests, Postman/Burp VAPT artifacts, a local LLM adapter with pinned revision, batched prewarm and cache, and the result files above. `write=False` was used, so the owner-verified mock artifacts were not overwritten.
 
-**Not done / not claimed:** no hosted-provider LLM run (quota/payment blockers), no second `baseline` run with the local LLM, and no Burp screenshots (checklist only). The ZAP baseline report is committed at [`.zap/report.html`](.zap/report.html) and the CI ZAP gate passes (0 FAIL / 0 WARN); Burp screenshots remain operator evidence. Tool calls are parsed from the model's JSON envelope and unparseable replies degrade to text only, so tool-gate coverage in this check is limited. This local check is not an independent pentest and does not replace the verified mock-backend scorecard above.
+**Not done / not claimed:** no hosted-provider LLM run (quota/payment blockers), no second `baseline` run with the local LLM, and no Burp screenshots (checklist only). The ZAP baseline report is committed at [`.zap/report.html`](.zap/report.html) and the CI ZAP gate passes (0 FAIL / 0 WARN); Burp screenshots remain operator evidence. Tool calls are parsed from the model's JSON envelope and unparseable replies degrade to text only, so tool-gate coverage in this check is limited. This local check is not an independent pentest and does not replace the scorecard above.
 
 ### Split-by-Split Breakdown
 
